@@ -82,6 +82,19 @@ const projects: Project[] = [
     link: 'https://ai.studio/apps/b429f882-d743-4311-8e4e-0c9f844c17ec',
     stats: 'LLM Orchestration · Auto PRD',
   },
+  {
+    id: 'visual-second-brain',
+    title: 'Visual Second Brain — 3D Spatial Knowledge World',
+    description: 'An interactive 3D floating studio island and glowing cosmic knowledge constellation built with Three.js, UnrealBloomPass, GSAP camera fly-to, walkable WASD avatar, and Web Audio lo-fi synth.',
+    tags: '3D Web · Three.js & Spatial UI',
+    year: '2026',
+    icon: <Sparkles className="size-4 text-emerald-400" />,
+    poster: '/visual-second-brain.png',
+    gradient: 'bg-gradient-to-br from-emerald-700 via-slate-900 to-indigo-950',
+    deviceType: 'tablet',
+    link: 'https://github.com/sunny1256777-cloud/visual-second-brain',
+    stats: 'Three.js · 3D Spatial PKM',
+  },
 ];
 
 interface SelectedWorkProps {

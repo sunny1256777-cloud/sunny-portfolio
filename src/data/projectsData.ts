@@ -1006,9 +1006,69 @@ export const projectsData: Record<string, ProjectDetail> = {
         description: 'By treating each extension as an independent, focused micro-tool rather than a bloated monolithic add-on, users can install only what they need: focus seekers install Live Simulator, serious students install Fusion & Slicer, researchers install Frame Extractor, and everyday viewers install NoSlop.',
       },
     ],
-    nextProjectId: 'namrata-textiles',
-    nextProjectTitle: 'Namrata Textiles — Luxury 3D E-Commerce',
+    nextProjectId: 'visual-second-brain',
+    nextProjectTitle: 'Visual Second Brain — 3D Spatial Knowledge World',
     externalLink: 'https://github.com/sunny1256777-cloud',
     externalLinkLabel: 'Explore All Repositories on GitHub',
+  },
+
+  'visual-second-brain': {
+    id: 'visual-second-brain',
+    title: 'Visual Second Brain — 3D Spatial Knowledge World',
+    subtitle: 'An interactive 3D spatial knowledge system combining a walkable floating glass-house studio island with a blooming cosmic constellation graph tethered to physical room anchors.',
+    client: 'Spatial Computing · Creative 3D Web',
+    year: '2026',
+    discipline: 'Three.js · Spatial UI · WebGL',
+    tags: '3D Web · Three.js & Spatial PKM',
+    gradient: 'bg-gradient-to-br from-emerald-700 via-slate-900 to-indigo-950',
+    poster: '/visual-second-brain.png',
+    metrics: [
+      { value: 'UnrealBloom', label: 'Post-Processed 3D Constellation' },
+      { value: 'WASD + E', label: 'Walkable Studio Avatar & Zone Triggers' },
+      { value: 'Local-First', label: 'Auto-Linking PKM Graph & JSON Export' },
+    ],
+    role: '3D Graphics & Full-Stack Web Engineer',
+    scope: ['Three.js & WebGL', 'EffectComposer & Bloom', 'Procedural CanvasTextures', 'GSAP Camera Orchestration', 'Web Audio API'],
+    contributions: [
+      'Crafted a complete 3D floating mossy studio island with glass pavilion, procedural herringbone wood floor, crimson rug, pink mushroom lamp, bio-terrarium, waterfall, and pond.',
+      'Built a walkable 3D avatar controlled via WASD / Arrow keys with collision avoidance and proximity-triggered studio zone filtering.',
+      'Engineered an overhead cosmic knowledge graph using UnrealBloomPass, Saturn-style orbital rings, curved constellation edges, vertical studio tethers, and CSS2DRenderer glass pill badges.',
+      'Implemented instant keyword search with GSAP camera fly-to transitions, a slide-over Node Inspector with tag/keyword auto-linking, and a procedural Web Audio lo-fi turntable synth.',
+    ],
+    chapters: [
+      {
+        number: '01',
+        title: 'Giving Personal Knowledge a Physical Space',
+        description: 'Traditional note-taking apps trap ideas inside flat folders and endless text lists. Visual Second Brain turns personal knowledge management into a serene 3D sanctuary where Ideas, Conversations, Reflections, and Reference Docs orbit overhead like stars—each tethered directly to a corresponding workstation inside a cozy floating studio.',
+      },
+      {
+        number: '02',
+        title: 'Procedural 3D World & Post-Processing Pipeline',
+        description: 'Built entirely in TypeScript and Three.js without heavy external 3D model downloads so the world boots instantaneously in the browser.',
+        points: [
+          {
+            title: 'Procedural Textures & Studio Props',
+            desc: 'Generates herringbone oak flooring, woven rug geometry, mossy terrain gradients, and radial star halos dynamically via HTML5 Canvas.',
+          },
+          {
+            title: 'Selective Bloom & Hybrid CSS2D Labels',
+            desc: 'Pairs EffectComposer + UnrealBloomPass with CSS2DRenderer so glowing sky nodes radiate soft cosmic aura while floating pill titles remain razor-sharp.',
+          },
+          {
+            title: 'Walkable Avatar & Turntable Synth',
+            desc: 'Supports free WASD studio exploration with furniture AABB bounds and a Web Audio API Rhodes-style lo-fi chord synth tied to the spinning vinyl deck.',
+          },
+        ],
+      },
+      {
+        number: '03',
+        title: 'Interactive Recall & Local-First Persistence',
+        description: 'Users can spawn new nodes straight into category clusters, auto-link related thoughts by keyword overlap, fly smoothly across stars via search, and export their entire constellation to portable JSON.',
+      },
+    ],
+    nextProjectId: 'namrata-textiles',
+    nextProjectTitle: 'Namrata Textiles — Luxury 3D E-Commerce',
+    externalLink: 'https://github.com/sunny1256777-cloud/visual-second-brain',
+    externalLinkLabel: 'Explore on GitHub',
   },
 };

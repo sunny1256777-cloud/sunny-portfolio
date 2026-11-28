@@ -92,6 +92,17 @@ const apps: LabApp[] = [
     image: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=800&q=85',
     tag: '3D Interactive Silk',
   },
+  {
+    id: 'visual-second-brain',
+    name: 'Visual Second Brain 3D',
+    description: 'Walkable 3D floating glass studio tethered to a blooming cosmic knowledge graph with GSAP fly-to and Web Audio synth.',
+    category: '3D Spatial Web · 2026',
+    link: 'https://github.com/sunny1256777-cloud/visual-second-brain',
+    icon: <Boxes className="size-4 text-emerald-400" />,
+    color: 'from-emerald-600/30 to-indigo-950/40',
+    image: '/visual-second-brain.png',
+    tag: 'Three.js · 3D World',
+  },
 ];
 
 interface LabsProps {
