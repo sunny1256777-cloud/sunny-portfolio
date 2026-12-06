@@ -1130,7 +1130,7 @@ export const projectsData: Record<string, ProjectDetail> = {
     nextProjectId: 'namrata-textiles',
     nextProjectTitle: 'Namrata Textiles — Luxury 3D E-Commerce',
     externalLink: 'https://sage-walnut-bedroom.vercel.app',
-    externalLinkLabel: 'Launch Live 3D Bedroom',
+    externalLinkLabel: 'Live Demo',
     githubUrl: 'https://github.com/sunny1256777-cloud/sage-walnut-3d-bedroom',
   },
 };

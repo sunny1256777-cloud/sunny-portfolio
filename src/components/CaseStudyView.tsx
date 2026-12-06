@@ -47,23 +47,23 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({
 
       {/* Floating Top Navigation Header */}
       <div className="fixed inset-x-0 top-0 z-40 px-6 pt-6 md:px-10 pointer-events-none">
-        <div className="mx-auto flex max-w-[1600px] items-center justify-between pointer-events-auto">
+        <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-2 pointer-events-auto">
           <button
             type="button"
             onClick={onBack}
-            className="group flex items-center gap-2 rounded-full border border-white/20 bg-ink/70 px-4 py-2 text-sm font-medium text-white/90 backdrop-blur-xl transition-all hover:bg-ink hover:text-white active:scale-95 shadow-lg"
+            className="group flex items-center gap-1.5 sm:gap-2 whitespace-nowrap rounded-full border border-white/20 bg-ink/70 px-3 py-1.5 text-xs sm:px-4 sm:py-2 sm:text-sm font-medium text-white/90 backdrop-blur-xl transition-all hover:bg-ink hover:text-white active:scale-95 shadow-lg"
           >
-            <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" />
+            <ArrowLeft className="size-3.5 sm:size-4 transition-transform group-hover:-translate-x-1" />
             <span>All Work</span>
           </button>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             {project.githubUrl && (
               <a
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 rounded-full border border-white/20 bg-ink/70 px-4 py-2 text-sm font-medium text-white/90 backdrop-blur-xl transition-all hover:bg-ink hover:text-white active:scale-95 shadow-lg"
+                className="flex items-center gap-1.5 sm:gap-2 whitespace-nowrap rounded-full border border-white/20 bg-ink/70 px-3 py-1.5 text-xs sm:px-4 sm:py-2 sm:text-sm font-medium text-white/90 backdrop-blur-xl transition-all hover:bg-ink hover:text-white active:scale-95 shadow-lg"
               >
                 <span>GitHub</span>
                 <ExternalLink className="size-3.5" />
@@ -74,7 +74,7 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({
                 href={project.externalLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 rounded-full border border-white/20 bg-ink/70 px-4 py-2 text-sm font-medium text-white/90 backdrop-blur-xl transition-all hover:bg-ink hover:text-white active:scale-95 shadow-lg"
+                className="flex items-center gap-1.5 sm:gap-2 whitespace-nowrap rounded-full border border-white/20 bg-ink/70 px-3 py-1.5 text-xs sm:px-4 sm:py-2 sm:text-sm font-medium text-white/90 backdrop-blur-xl transition-all hover:bg-ink hover:text-white active:scale-95 shadow-lg"
               >
                 <span>{project.externalLinkLabel || 'View Live'}</span>
                 <ExternalLink className="size-3.5" />
