@@ -57,17 +57,30 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({
             <span>All Work</span>
           </button>
 
-          {project.externalLink && project.externalLink !== '#' && (
-            <a
-              href={project.externalLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 rounded-full border border-white/20 bg-ink/70 px-4 py-2 text-sm font-medium text-white/90 backdrop-blur-xl transition-all hover:bg-ink hover:text-white active:scale-95 shadow-lg"
-            >
-              <span>{project.externalLinkLabel || 'View Live'}</span>
-              <ExternalLink className="size-3.5" />
-            </a>
-          )}
+          <div className="flex items-center gap-2.5">
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 rounded-full border border-white/20 bg-ink/70 px-4 py-2 text-sm font-medium text-white/90 backdrop-blur-xl transition-all hover:bg-ink hover:text-white active:scale-95 shadow-lg"
+              >
+                <span>GitHub</span>
+                <ExternalLink className="size-3.5" />
+              </a>
+            )}
+            {project.externalLink && project.externalLink !== '#' && (
+              <a
+                href={project.externalLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 rounded-full border border-white/20 bg-ink/70 px-4 py-2 text-sm font-medium text-white/90 backdrop-blur-xl transition-all hover:bg-ink hover:text-white active:scale-95 shadow-lg"
+              >
+                <span>{project.externalLinkLabel || 'View Live'}</span>
+                <ExternalLink className="size-3.5" />
+              </a>
+            )}
+          </div>
         </div>
       </div>
 

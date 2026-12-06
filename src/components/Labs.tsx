@@ -103,6 +103,17 @@ const apps: LabApp[] = [
     image: '/visual-second-brain.png',
     tag: 'Three.js · 3D World',
   },
+  {
+    id: 'sage-walnut-bedroom',
+    name: 'Sage & Walnut 3D Bedroom',
+    description: 'Photorealistic Three.js ArchViz room with AgX + PMREM, marble Reflector, SSAO + Bloom, Walk mode, and 5-act Film Tour.',
+    category: '3D ArchViz · 2026',
+    link: 'https://sage-walnut-bedroom.vercel.app',
+    icon: <Boxes className="size-4 text-lime-400" />,
+    color: 'from-[#556642]/40 to-[#111612]/60',
+    image: '/sage-walnut-bedroom.png',
+    tag: 'AgX + SSAO · ArchViz',
+  },
 ];
 
 interface LabsProps {

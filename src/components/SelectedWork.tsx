@@ -95,6 +95,19 @@ const projects: Project[] = [
     link: 'https://github.com/sunny1256777-cloud/visual-second-brain',
     stats: 'Three.js · 3D Spatial PKM',
   },
+  {
+    id: 'sage-walnut-bedroom',
+    title: 'Sage & Walnut 3D Bedroom — Photorealistic ArchViz',
+    description: 'Photorealistic Three.js interior walkthrough with AgX + PMREM lighting, 1024px marble Reflector, 4x MSAA SSAO + Bloom, procedural PBR maps, Walk/Orbit modes, and a 5-act 2.39:1 Film Tour.',
+    tags: '3D ArchViz · Three.js & Film Tour',
+    year: '2026',
+    icon: <Sparkles className="size-4 text-lime-400" />,
+    poster: '/sage-walnut-bedroom.png',
+    gradient: 'bg-gradient-to-br from-[#556642] via-[#342619] to-[#111612]',
+    deviceType: 'tablet',
+    link: 'https://sage-walnut-bedroom.vercel.app',
+    stats: 'AgX + SSAO · 5-Act Film',
+  },
 ];
 
 interface SelectedWorkProps {

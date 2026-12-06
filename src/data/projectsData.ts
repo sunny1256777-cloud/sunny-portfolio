@@ -37,6 +37,7 @@ export interface ProjectDetail {
   nextProjectTitle: string;
   externalLink?: string;
   externalLinkLabel?: string;
+  githubUrl?: string;
   extensions?: SubExtension[];
 }
 
@@ -1066,9 +1067,70 @@ export const projectsData: Record<string, ProjectDetail> = {
         description: 'Users can spawn new nodes straight into category clusters, auto-link related thoughts by keyword overlap, fly smoothly across stars via search, and export their entire constellation to portable JSON.',
       },
     ],
-    nextProjectId: 'namrata-textiles',
-    nextProjectTitle: 'Namrata Textiles — Luxury 3D E-Commerce',
+    nextProjectId: 'sage-walnut-bedroom',
+    nextProjectTitle: 'Sage & Walnut 3D Bedroom ArchViz',
     externalLink: 'https://github.com/sunny1256777-cloud/visual-second-brain',
     externalLinkLabel: 'Explore on GitHub',
+  },
+
+  'sage-walnut-bedroom': {
+    id: 'sage-walnut-bedroom',
+    title: 'Sage & Walnut 3D Bedroom — Photorealistic ArchViz',
+    subtitle: 'A photorealistic Three.js architectural visualization featuring AgX tone mapping, custom warm-interior PMREM lighting, 1024px planar marble floor reflections, 4x MSAA SSAO + Bloom, sculpted cloth physics, interactive Walk/Orbit modes, and a deterministic 5-act 2.39:1 Cinematic Film Tour.',
+    client: 'Architectural Visualization · 3D Web',
+    year: '2026',
+    discipline: 'Three.js · Photorealistic ArchViz',
+    tags: '3D ArchViz · Three.js & Film Tour',
+    gradient: 'bg-gradient-to-br from-[#556642] via-[#342619] to-[#111612]',
+    poster: '/sage-walnut-bedroom.png',
+    metrics: [
+      { value: 'AgX + SSAO', label: '4x MSAA Post-Processed ArchViz Pipeline' },
+      { value: '60 FPS', label: 'Smart Progressive Render & Zero Idle Burn' },
+      { value: '5-Act Film', label: '26s 2.39:1 Architectural Camera Tour' },
+    ],
+    role: '3D Graphics Architect & Creative Technologist',
+    scope: ['Three.js & WebGL2', 'AgX & Custom PMREM', 'Procedural PBR Maps', 'Walk/Orbit & Film Rig'],
+    contributions: [
+      'Engineered an AgX tone-mapped WebGL2 pipeline combining a custom warm-interior/+X-window PMREM environment, 1024x1024 planar marble Reflector, 4x MSAA, projection-synced SSAOPass, UnrealBloomPass, and subtle photographic vignette.',
+      'Synthesized procedural 1024px PBR color, normal, and roughness maps for 5-column porcelain marble with dark-green inlay, straight-grain chocolate walnut, quilted olive cotton duvet, braided oat-tan jute rug, and baked IES downlight wall scallops.',
+      'Sculpted organic 36x6x28 gravity-draped duvet folds, 7 ear-pinched pillows, 3-bay LED-lit walnut bookcase, articulated matte-black architect lamp, curved walnut/linen chair, and 8-tendril cascading ivy.',
+      'Choreographed a deterministic 26-second 5-act Hermite/Catmull-Rom Cinematic Film Tour with toggleable 2.39:1 letterbox bars, ceiling cutaway transitions, and a zero-overlap mobile Touch Walk D-Pad.',
+    ],
+    chapters: [
+      {
+        number: '01',
+        title: 'From Flat WebGL to Architectural-Render Realism',
+        description: 'Most browser 3D rooms look washed out because default environment maps flood shadows with flat gray light and blocky primitives catch harsh speculars. We replaced generic lighting with a custom warm-interior PMREM shell, directional sunlit window shafts with 2048px soft foliage shadows, and world-UV-aligned IES wall washes.',
+      },
+      {
+        number: '02',
+        title: 'Procedural PBR Materials & Sculpted Interiors',
+        description: 'Built across 6 zero-dependency ES modules with zero external 3D asset downloads for instant static hosting.',
+        points: [
+          {
+            title: 'Planar Marble Reflections + SSAO',
+            desc: 'Layers a semi-transparent veined porcelain marble normal/roughness surface over a live 1024x1024 Reflector, writing depth cleanly so SSAOPass grounds every furniture leg and rug edge.',
+          },
+          {
+            title: 'Organic Cloth & Botanical Geometry',
+            desc: 'Deforms subdivided duvet and pillow meshes with natural gravity drape and corner ear pinches alongside V-folded lanceolate leaves and multi-tendril trailing ivy.',
+          },
+          {
+            title: '5-Act 2.39:1 Cinematic Film Tour',
+            desc: 'Drives smooth C1 Hermite camera dollies, rack pans, subtle act-based lighting warmth shifts, and an overhead crane reveal via window.__BEDROOM_FILM__.seekTo(t).',
+          },
+        ],
+      },
+      {
+        number: '03',
+        title: 'Smart Progressive Loop & Multi-Device Controls',
+        description: 'Maintains 60 FPS during orbiting, first-person WASD/touch walking, and live film playback, automatically settling into a single full-quality MSAA + SSAO + Bloom frame with zero idle GPU burn.',
+      },
+    ],
+    nextProjectId: 'namrata-textiles',
+    nextProjectTitle: 'Namrata Textiles — Luxury 3D E-Commerce',
+    externalLink: 'https://sage-walnut-bedroom.vercel.app',
+    externalLinkLabel: 'Launch Live 3D Bedroom',
+    githubUrl: 'https://github.com/sunny1256777-cloud/sage-walnut-3d-bedroom',
   },
 };
