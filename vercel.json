@@ -4,6 +4,14 @@
   "framework": "vite",
   "rewrites": [
     {
+      "source": "/villa",
+      "destination": "/villa/index.html"
+    },
+    {
+      "source": "/second-brain",
+      "destination": "/second-brain/index.html"
+    },
+    {
       "source": "/((?!.*\\..*).*)",
       "destination": "/index.html"
     }

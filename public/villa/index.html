@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f141e" />
+  <title>Modern Green Villa · 191 | 4K Architectural Showcase</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f141e'/%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='none' stroke='%23e5b769' stroke-width='2.5'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='22' fill='%23e5b769'%3E191%3C/text%3E%3C/svg%3E"
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <canvas id="villa-canvas" aria-label="3D Architectural Model of Modern Green Villa 191"></canvas>
+
+  <!-- Loading Overlay (fades cleanly after first renderFrame(true)) -->
+  <div id="loading-overlay" role="status" aria-live="polite">
+    <div class="loader-card">
+      <div class="loader-plaque">191</div>
+      <h1 class="loader-title">Modern Green Villa</h1>
+      <p class="loader-subtitle">30 × 50 FT · G+2 ARCHITECTURAL DIGITAL TWIN</p>
+      <div class="loader-track">
+        <div id="loading-bar-fill"></div>
+      </div>
+      <p id="loading-status">Compiling procedural 4K PBR materials…</p>
+    </div>
+  </div>
+
+  <!-- Interactive Architectural HUD -->
+  <header id="top-hud" aria-label="Primary navigation">
+    <div class="brand-pill">
+      <span class="brand-plaque">191</span>
+      <div class="brand-copy">
+        <span class="brand-name">Modern Green Villa</span>
+        <span class="brand-meta">30×50 ft · G+2 · ~3,600 sq.ft</span>
+      </div>
+    </div>
+
+    <nav id="category-tabs" class="segmented-pill" aria-label="View Categories">
+      <button type="button" class="cat-tab is-active" data-category="exterior">Exterior</button>
+      <button type="button" class="cat-tab" data-category="plans">Plans</button>
+      <button type="button" class="cat-tab" data-category="interiors">Interiors</button>
+    </nav>
+
+    <div class="top-actions">
+      <button type="button" id="btn-play-film" class="action-pill action-film" title="Play 34s Cinema Film (F)">
+        <span class="action-icon" aria-hidden="true">▶</span>
+        <span class="action-label">Play Film</span>
+        <kbd>F</kbd>
+      </button>
+      <button type="button" id="btn-walk-mode" class="action-pill" title="Toggle First-Person Walk Mode (V)" aria-pressed="false">
+        <span class="action-label">Walk</span>
+        <kbd>V</kbd>
+      </button>
+      <button type="button" id="btn-controls-toggle" class="action-pill" title="Toggle Studio Controls" aria-expanded="false" aria-controls="controls-drawer">
+        <span class="action-label">Studio</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Bottom Camera Preset Navigator -->
+  <nav id="preset-dock" aria-label="Camera Presets">
+    <div id="preset-chips" class="preset-chips"></div>
+  </nav>
+
+  <!-- Collapsible Studio Controls Drawer -->
+  <aside id="controls-drawer" aria-label="Studio Visual and Architectural Controls" aria-hidden="true">
+    <div class="drawer-header">
+      <span class="drawer-title">Studio Controls</span>
+      <button type="button" id="btn-drawer-close" class="drawer-close" aria-label="Close Studio Controls">✕</button>
+    </div>
+
+    <div class="control-group">
+      <span class="control-label">Cutaway Floor</span>
+      <div class="chip-grid chip-grid-5" id="cutaway-controls">
+        <button type="button" class="ctrl-chip is-active" data-cutaway="full">Full</button>
+        <button type="button" class="ctrl-chip" data-cutaway="second">2F</button>
+        <button type="button" class="ctrl-chip" data-cutaway="first">1F</button>
+        <button type="button" class="ctrl-chip" data-cutaway="ground">Ground</button>
+        <button type="button" class="ctrl-chip" data-cutaway="terrace">Roof</button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <span class="control-label">Lighting &amp; Atmosphere</span>
+      <div class="chip-grid chip-grid-3" id="lighting-controls">
+        <button type="button" class="ctrl-chip is-active" data-lighting="golden">Golden Hour</button>
+        <button type="button" class="ctrl-chip" data-lighting="day">Daylight</button>
+        <button type="button" class="ctrl-chip" data-lighting="night">Night</button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <span class="control-label">Resolution / Sharpness</span>
+      <div class="chip-grid chip-grid-3" id="quality-controls">
+        <button type="button" class="ctrl-chip is-active" data-quality="ultra4k">Ultra 4K</button>
+        <button type="button" class="ctrl-chip" data-quality="balanced">Balanced</button>
+        <button type="button" class="ctrl-chip" data-quality="fast">Fast</button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <span class="control-label">Interactive Architecture</span>
+      <div class="toggle-row">
+        <button type="button" id="btn-gate-toggle" class="toggle-btn" aria-pressed="false">
+          <span>Driveway Gate</span>
+          <span class="toggle-state" id="gate-state-label">Closed</span>
+        </button>
+        <button type="button" id="btn-lights-toggle" class="toggle-btn is-on" aria-pressed="true">
+          <span>Villa Lights</span>
+          <span class="toggle-state" id="lights-state-label">On</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <div class="spec-line">5 Beds · 5 Baths · 1-Car Porch · Edison Pergola</div>
+      <div class="shortcut-line">Keys: 1–9 Views · V Walk · F Film · G Gate · L Lights</div>
+    </div>
+  </aside>
+
+  <!-- Walk Mode Overlay (Desktop + Mobile Touch Joystick) -->
+  <div id="walk-hud" aria-hidden="true">
+    <div class="walk-crosshair" aria-hidden="true"></div>
+    <div id="walk-banner" class="walk-banner">
+      <span>Walk Mode · WASD Move · Drag / Pointer Lock Look · Space Jump</span>
+      <button type="button" id="btn-walk-exit" class="walk-exit-btn">Exit Walk (V)</button>
+    </div>
+    <div id="interact-prompt" class="interact-prompt" aria-live="polite"></div>
+
+    <!-- Mobile Responsive Touch Pad -->
+    <div id="touch-walk-pad" aria-label="Mobile Walk Joystick">
+      <div class="joystick-ring">
+        <div id="joystick-knob" class="joystick-knob"></div>
+      </div>
+    </div>
+    <button type="button" id="btn-walk-jump" class="touch-jump-btn" aria-label="Jump or Step Up">↑ Jump</button>
+  </div>
+
+  <!-- Cinema Film Mode Overlay (2.35:1 Letterbox + Architectural Captions + Scrub) -->
+  <div id="film-overlay" aria-hidden="true">
+    <div class="letterbox-bar letterbox-top">
+      <div class="film-badge">CINEMA TOUR · 191 MODERN GREEN VILLA</div>
+    </div>
+
+    <div id="film-caption" class="film-caption">
+      <span id="film-caption-kicker" class="film-caption-kicker">ACT I · ARRIVAL</span>
+      <h2 id="film-caption-title" class="film-caption-title">MODERN GREEN VILLA · 30×50 FT G+2</h2>
+      <p id="film-caption-sub" class="film-caption-sub">Golden-hour facade with wrought-iron 191 gateway</p>
+    </div>
+
+    <div class="letterbox-bar letterbox-bottom">
+      <div id="film-controls" class="film-controls">
+        <button type="button" id="btn-film-pause" class="film-btn">Pause</button>
+        <input type="range" id="film-scrub" min="0" max="34" step="0.05" value="0" aria-label="Film timeline scrubber" />
+        <span id="film-timecode" class="film-timecode">00:00 / 00:34</span>
+        <button type="button" id="btn-film-replay" class="film-btn">Replay</button>
+        <button type="button" id="btn-film-exit" class="film-btn film-btn-exit">Exit</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

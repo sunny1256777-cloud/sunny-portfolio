@@ -277,7 +277,7 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({
         </div>
       </section>
 
-      {/* Extensions Suite Showcase (If project has multiple sub-extensions) */}
+      {/* Suite Showcase (Extensions or Blender 3D Collection) */}
       {project.extensions && project.extensions.length > 0 && (
         <section className="border-t border-border/60 bg-secondary/10 py-16 md:py-24">
           <div className="mx-auto w-full max-w-[1400px] px-6 md:px-10">
@@ -285,23 +285,39 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({
               <div className="mb-12 max-w-[800px]">
                 <div className="mb-3 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-accent">
                   <span className="inline-block h-px w-6 bg-accent" />
-                  Tool Collection
+                  {project.suiteSection?.eyebrow || 'Tool Collection'}
                 </div>
                 <h2 className="font-display text-3xl font-semibold tracking-[-0.02em] md:text-5xl text-foreground">
-                  The Extension Suite
+                  {project.suiteSection?.title || 'The Extension Suite'}
                 </h2>
                 <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">
-                  Explore each browser extension in this collection. Every tool is open-source, built on Manifest V3, and engineered to solve a specific problem on YouTube.
+                  {project.suiteSection?.subtitle ||
+                    'Explore each browser extension in this collection. Every tool is open-source, built on Manifest V3, and engineered to solve a specific problem on YouTube.'}
                 </p>
               </div>
             </Reveal>
 
-            {/* 2x2 Responsive Grid */}
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+            <div
+              className={`grid grid-cols-1 gap-8 ${
+                project.suiteSection?.columns === 3 ? 'md:grid-cols-2 lg:grid-cols-3' : 'md:grid-cols-2'
+              }`}
+            >
               {project.extensions.map((ext, idx) => (
                 <Reveal key={ext.id} delay={idx * 0.1}>
-                  <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-border/80 bg-card p-7 md:p-9 shadow-sm transition-all duration-300 hover:border-accent/50 hover:shadow-xl">
+                  <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-border/80 bg-card p-6 md:p-8 shadow-sm transition-all duration-300 hover:border-accent/50 hover:shadow-xl">
                     <div>
+                      {/* Optional Interactive 3D Preview Thumbnail */}
+                      {ext.previewImage && (
+                        <div className="mb-6 overflow-hidden rounded-2xl border border-border/60 bg-black aspect-[16/10]">
+                          <img
+                            src={ext.previewImage}
+                            alt={ext.name}
+                            className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                            loading="lazy"
+                          />
+                        </div>
+                      )}
+
                       {/* Top Header Badge & Number */}
                       <div className="flex items-center justify-between gap-4">
                         <span className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-secondary/60 px-3.5 py-1 text-xs font-medium text-foreground/80">
@@ -344,19 +360,41 @@ export const CaseStudyView: React.FC<CaseStudyViewProps> = ({
                     </div>
 
                     {/* Bottom Action Footer */}
-                    <div className="mt-8 flex items-center justify-between gap-4 border-t border-border/60 pt-5">
+                    <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border/60 pt-5">
                       <span className="font-mono text-xs text-muted-foreground">
                         {ext.stats}
                       </span>
-                      <a
-                        href={ext.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full border border-border bg-foreground px-4 py-2 text-xs font-medium text-background transition-transform duration-200 hover:scale-105 active:scale-95 shadow-sm"
-                      >
-                        <span>View on GitHub</span>
-                        <ExternalLink className="size-3" />
-                      </a>
+                      <div className="flex flex-wrap items-center gap-2">
+                        {ext.caseStudyId && (
+                          <button
+                            type="button"
+                            onClick={() => onSelectNextProject(ext.caseStudyId!)}
+                            className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3.5 py-2 text-xs font-medium text-foreground transition-colors hover:border-accent hover:text-accent cursor-pointer"
+                          >
+                            <span>Deep Dive</span>
+                          </button>
+                        )}
+                        {ext.liveUrl && (
+                          <a
+                            href={ext.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3.5 py-2 text-xs font-medium text-white transition-transform duration-200 hover:scale-105 active:scale-95 shadow-sm"
+                          >
+                            <span>{ext.liveLabel || 'Launch 3D'}</span>
+                            <ArrowUpRight className="size-3.5" />
+                          </a>
+                        )}
+                        <a
+                          href={ext.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-full border border-border bg-foreground px-3.5 py-2 text-xs font-medium text-background transition-transform duration-200 hover:scale-105 active:scale-95 shadow-sm"
+                        >
+                          <span>GitHub</span>
+                          <ExternalLink className="size-3" />
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </Reveal>

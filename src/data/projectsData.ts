@@ -16,6 +16,10 @@ export interface SubExtension {
   features: string[];
   gradient?: string;
   stats: string;
+  previewImage?: string;
+  liveUrl?: string;
+  liveLabel?: string;
+  caseStudyId?: string;
 }
 
 export interface ProjectDetail {
@@ -39,6 +43,12 @@ export interface ProjectDetail {
   externalLinkLabel?: string;
   githubUrl?: string;
   extensions?: SubExtension[];
+  suiteSection?: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    columns?: number;
+  };
 }
 
 export const projectsData: Record<string, ProjectDetail> = {
@@ -1007,10 +1017,189 @@ export const projectsData: Record<string, ProjectDetail> = {
         description: 'By treating each extension as an independent, focused micro-tool rather than a bloated monolithic add-on, users can install only what they need: focus seekers install Live Simulator, serious students install Fusion & Slicer, researchers install Frame Extractor, and everyday viewers install NoSlop.',
       },
     ],
-    nextProjectId: 'visual-second-brain',
-    nextProjectTitle: 'Visual Second Brain — 3D Spatial Knowledge World',
+    nextProjectId: 'blender-design',
+    nextProjectTitle: 'Blender Design — Interactive 3D & ArchViz Studio',
     externalLink: 'https://github.com/sunny1256777-cloud',
     externalLinkLabel: 'Explore All Repositories on GitHub',
+  },
+
+  'blender-design': {
+    id: 'blender-design',
+    title: 'Blender Design — Interactive 3D & ArchViz Studio',
+    subtitle: 'A curated studio collection bringing together 3 real-time 3D architectural and spatial worlds: a photorealistic G+2 Modern Green Villa estate, an AgX Sage & Walnut Bedroom walkthrough, and a floating Visual Second Brain knowledge world.',
+    client: '3D Design & ArchViz Collection',
+    year: '2026',
+    discipline: 'Blender Design · Three.js · Real-Time 4K ArchViz',
+    tags: '3 Worlds · ArchViz & Spatial 3D',
+    gradient: 'bg-gradient-to-br from-[#2d3b2d] via-[#1b221e] to-[#0a0d12]',
+    poster: '/modern-green-villa.png',
+    metrics: [
+      { value: '3 Worlds', label: 'Unified 3D Design Collection' },
+      { value: '4K UHD', label: 'Photorealistic Dusk ArchViz & Film' },
+      { value: 'Real-Time', label: 'Interactive Orbit, Walk & Cutaways' },
+    ],
+    role: '3D Designer, ArchViz Artist & WebGL Engineer',
+    scope: ['Three.js & WebGL2', 'Blender-Style Modeling', 'AgX + SSAO + Grading', 'Procedural PBR Maps', 'Cinematic Film Tours'],
+    contributions: [
+      'Consolidated 3 interactive 3D worlds into a single clean Blender Design hub so visitors can explore all architectural and spatial works without cluttering the portfolio front page.',
+      'Built Modern Green Villa (191) — a full G+2 ~3,600 sq.ft digital twin with 4K camera presets, cutaway floorplans, recessed arched tower glazing, Areca palms, driveway sedan, and a 6-act 4K showcase film.',
+      'Engineered Sage & Walnut 3D Bedroom with AgX tone mapping, custom PMREM environment lighting, 1024px planar marble Reflector, SSAO + Bloom, Walk/Orbit modes, and a 5-act film tour.',
+      'Created Visual Second Brain — a walkable floating studio island with overhead glowing constellation nodes, GSAP camera fly-to, and procedural Web Audio lo-fi synth.',
+    ],
+    suiteSection: {
+      eyebrow: '3D & ArchViz Collection',
+      title: 'All 3 Interactive 3D Worlds',
+      subtitle: 'Launch any world live in 3D or inspect its complete architectural and technical deep dive below.',
+      columns: 3,
+    },
+    extensions: [
+      {
+        id: 'modern-green-villa',
+        name: 'Modern Green Villa · 191',
+        tagline: '30×50 ft G+2 Architectural Twin & 4K Film',
+        description: 'Photorealistic G+2 residential villa (~3,600 sq.ft) with twilight grading, world-space weathered stucco & charcoal slate, recessed tower arches, dense bougainvillea & Areca palms, walkable interiors, G/1F/2F cutaways, and a 4K UHD tour.',
+        githubUrl: 'https://github.com/sunny1256777-cloud/modern-green-villa',
+        liveUrl: '/villa/index.html',
+        liveLabel: 'Launch 3D',
+        caseStudyId: 'modern-green-villa',
+        previewImage: '/modern-green-villa.png',
+        badge: '4K ArchViz · 2026',
+        features: [
+          '15 camera views: Exterior, G/1F/2F 3D plans, Interiors & Macro zoom',
+          'Procedural 4K PBR weathering, micro-botanical clusters & dusk grading',
+          'Interactive Gate 191, interior sconce lights, Walk Mode & 6-act 4K film',
+        ],
+        stats: 'G+2 Villa · 3,600 sq.ft',
+      },
+      {
+        id: 'sage-walnut-bedroom',
+        name: 'Sage & Walnut 3D Bedroom',
+        tagline: 'AgX Interior Walkthrough & 5-Act Film',
+        description: 'Photorealistic Three.js bedroom suite with custom warm PMREM lighting, 1024px planar marble floor Reflector, 4x MSAA SSAO + Bloom, sculpted duvet physics, walnut bookcase, Walk/Orbit modes, and 5-act 2.39:1 film tour.',
+        githubUrl: 'https://github.com/sunny1256777-cloud/sage-walnut-3d-bedroom',
+        liveUrl: 'https://sage-walnut-bedroom.vercel.app',
+        liveLabel: 'Launch 3D',
+        caseStudyId: 'sage-walnut-bedroom',
+        previewImage: '/sage-walnut-bedroom.png',
+        badge: 'AgX + SSAO · 2026',
+        features: [
+          'Planar 1024x1024 marble Reflector with world-UV grout & normal maps',
+          'Sculpted gravity-draped duvet folds, 7 pinched pillows & ivy vines',
+          'Desktop WASD + mobile Touch D-Pad & 26s cinematic camera tour',
+        ],
+        stats: 'AgX + MSAA · 5-Act Film',
+      },
+      {
+        id: 'visual-second-brain',
+        name: 'Visual Second Brain 3D',
+        tagline: 'Floating Studio Island & Knowledge Cosmos',
+        description: 'Walkable 3D glass studio island tethered to a blooming overhead knowledge constellation using UnrealBloomPass, CSS2DRenderer glass pills, GSAP fly-to search, and a procedural Web Audio Rhodes turntable.',
+        githubUrl: 'https://github.com/sunny1256777-cloud/visual-second-brain',
+        liveUrl: '/second-brain/index.html',
+        liveLabel: 'Launch 3D',
+        caseStudyId: 'visual-second-brain',
+        previewImage: '/visual-second-brain.png',
+        badge: 'Spatial PKM · 2026',
+        features: [
+          'Walkable WASD avatar with AABB collision across room workstations',
+          'Selective Bloom cosmic node graph with orbital rings & tethers',
+          'Instant keyword search camera fly-to + JSON exportable PKM state',
+        ],
+        stats: 'Three.js · Spatial UI',
+      },
+    ],
+    chapters: [
+      {
+        number: '01',
+        title: 'Keeping the Front Page Focused While Scaling 3D Depth',
+        description: 'Each standalone 3D world contains dozens of bespoke shaders, lighting rigs, and camera systems. Grouping Modern Green Villa, Sage & Walnut Bedroom, and Visual Second Brain into this unified Blender Design hub keeps the portfolio front page clean while giving every 3D build its own launchable playground and technical breakdown.',
+      },
+      {
+        number: '02',
+        title: 'Zero-Asset Procedural Photorealism at Web Speed',
+        description: 'All three experiences synthesize textures, normal maps, foliage clusters, and custom environment lighting directly via Three.js and Canvas/GLSL rather than waiting on multi-megabyte external meshes.',
+        points: [
+          {
+            title: 'World-Meter Triplanar & Weathering',
+            desc: 'Prevents blur on zoom by tiling brick, slate, stucco, and wood in physical meters plus fragment-level weathering.',
+          },
+          {
+            title: 'Deterministic Cinema Touring',
+            desc: 'Custom Hermite and Catmull-Rom timeline controllers render matching real-time web playback and 4K UHD offline MP4 exports.',
+          },
+          {
+            title: 'Cross-Device Ergonomics',
+            desc: 'Seamless Orbit, first-person WASD/touch walking, cutaway plans, and responsive HUD controls across desktop and mobile.',
+          },
+        ],
+      },
+    ],
+    nextProjectId: 'modern-green-villa',
+    nextProjectTitle: 'Modern Green Villa · 191 — 4K G+2 Architectural Twin',
+    externalLink: '/villa/index.html',
+    externalLinkLabel: 'Launch 3D Villa',
+    githubUrl: 'https://github.com/sunny1256777-cloud/modern-green-villa',
+  },
+
+  'modern-green-villa': {
+    id: 'modern-green-villa',
+    title: 'Modern Green Villa · 191 — 4K G+2 Architectural Twin',
+    subtitle: 'A full-scale 30×50 ft G+2 architectural visualization (~3,600 sq.ft) built pixel-by-pixel with twilight grading, world-space weathered stucco and charcoal slate, recessed tower arches, dense bougainvillea cascades, Areca palms, floorplan cutaways, Walk Mode, and a 4K UHD showcase film.',
+    client: 'Residential Architecture · 4K 3D Twin',
+    year: '2026',
+    discipline: 'Blender Design · Three.js · 4K ArchViz',
+    tags: '3D ArchViz · 4K Film & Interactive Twin',
+    gradient: 'bg-gradient-to-br from-[#2d3b2d] via-[#1c2320] to-[#0a0d12]',
+    poster: '/modern-green-villa.png',
+    metrics: [
+      { value: '3,600 sq.ft', label: '30×50 ft G+2 Full Interior & Exterior' },
+      { value: '3840×2160', label: 'Rendered 4K UHD 6-Act Showcase Film' },
+      { value: '15 Views', label: 'Exterior, Cutaway Plans & Macro Zoom' },
+    ],
+    role: '3D Architectural Visualizer & Graphics Engineer',
+    scope: ['Three.js & WebGL2', 'Custom Twilight GLSL Grading', 'Procedural Foliage & Palms', 'FFmpeg 4K UHD Pipeline'],
+    contributions: [
+      'Modeled the complete G+2 villa: cream & warm taupe facade, charcoal arched tower, wrought-iron 191 driveway gate with silver sedan, 5 bathrooms, 5 bedrooms, living/dining/kitchen, and Edison-lit terrace pergola.',
+      'Built custom ArchVizGradeShader post-processing combining SSAO, bloom, unsharp crispness, twilight split-toning, and applyArchWeathering micro-patina.',
+      'Generated 1024px stratified micro-leaf sprites, 68-blossom bougainvillea sprays, feathery 3D Areca palms, and sinuous CatmullRomCurve3 bark trees rooted in stone pits.',
+      'Rendered a synchronized 36.4-second 4K UHD (3840×2160) showcase film via Playwright + FFmpeg Lanczos upscaling with lower-third act cards and spatial ambient score.',
+    ],
+    chapters: [
+      {
+        number: '01',
+        title: 'From Architectural Sheet to Living 4K Digital Twin',
+        description: 'Translating the architectural sheet into real-time 3D required matching exact plot dimensions (30×50 ft), recessed semicircular arch geometry, warm sconces, neighborhood brick context, and dense cascading greenery without losing frame sharpness on macro zoom.',
+      },
+      {
+        number: '02',
+        title: 'Eliminating CGI Look via Light, Glass Depth & Micro-Botany',
+        description: 'Upgraded flat polygon leaves, bright backing cards, and uniform materials into physical depth and natural twilight contrast.',
+        points: [
+          {
+            title: 'Recessed Glazing & Interior Depth',
+            desc: 'Replaced opaque window glow planes with dark reflective glass, recessed jambs, drapes, and interior stairwell depth.',
+          },
+          {
+            title: 'Stratified Foliage & Areca Palms',
+            desc: 'Layered 135-leaf clusters, crinkled bougainvillea bracts, curved palm fronds, and furrowed bark branches across 3-plane 3D tufts.',
+          },
+          {
+            title: 'Twilight Grading & Weathering',
+            desc: 'Paired blue-hour sky domes and raking sunset shadows with world-space moisture grounding and subtle edge sharpening.',
+          },
+        ],
+      },
+      {
+        number: '03',
+        title: 'Interactive Cutaways & 4K Cinema Pipeline',
+        description: 'Visitors can inspect Ground, 1st, and 2nd floor 3D cutaway plans, toggle Gate 191 or facade lighting, walk inside room-to-room, or launch the deterministic 6-act 4K tour.',
+      },
+    ],
+    nextProjectId: 'sage-walnut-bedroom',
+    nextProjectTitle: 'Sage & Walnut 3D Bedroom — Photorealistic ArchViz',
+    externalLink: '/villa/index.html',
+    externalLinkLabel: 'Launch 3D Villa Live',
+    githubUrl: 'https://github.com/sunny1256777-cloud/modern-green-villa',
   },
 
   'visual-second-brain': {
@@ -1069,8 +1258,9 @@ export const projectsData: Record<string, ProjectDetail> = {
     ],
     nextProjectId: 'sage-walnut-bedroom',
     nextProjectTitle: 'Sage & Walnut 3D Bedroom ArchViz',
-    externalLink: 'https://github.com/sunny1256777-cloud/visual-second-brain',
-    externalLinkLabel: 'Explore on GitHub',
+    externalLink: '/second-brain/index.html',
+    externalLinkLabel: 'Launch 3D Second Brain',
+    githubUrl: 'https://github.com/sunny1256777-cloud/visual-second-brain',
   },
 
   'sage-walnut-bedroom': {
@@ -1127,8 +1317,8 @@ export const projectsData: Record<string, ProjectDetail> = {
         description: 'Maintains 60 FPS during orbiting, first-person WASD/touch walking, and live film playback, automatically settling into a single full-quality MSAA + SSAO + Bloom frame with zero idle GPU burn.',
       },
     ],
-    nextProjectId: 'namrata-textiles',
-    nextProjectTitle: 'Namrata Textiles — Luxury 3D E-Commerce',
+    nextProjectId: 'blender-design',
+    nextProjectTitle: 'Blender Design — Interactive 3D & ArchViz Studio',
     externalLink: 'https://sage-walnut-bedroom.vercel.app',
     externalLinkLabel: 'Live Demo',
     githubUrl: 'https://github.com/sunny1256777-cloud/sage-walnut-3d-bedroom',
