@@ -95,13 +95,13 @@ const apps: LabApp[] = [
   {
     id: 'blender-design',
     name: 'Blender Design',
-    description: 'Unified 3D & ArchViz suite containing Modern Green Villa 191 (4K Estate), Sage & Walnut 3D Bedroom, and Visual Second Brain.',
+    description: 'Unified 3D & ArchViz suite containing Modern Green Villa 191, Sage & Walnut 3D Bedroom, Serow Spirit — Night Alley, and Visual Second Brain.',
     category: '3D Design & ArchViz · 2026',
     link: '#work/blender-design',
     icon: <Boxes className="size-4 text-lime-400" />,
     color: 'from-[#445838]/45 to-[#0d1210]/70',
     image: '/modern-green-villa.png',
-    tag: '3 Interactive 3D Worlds',
+    tag: '4 Interactive 3D Worlds',
   },
 ];
 
