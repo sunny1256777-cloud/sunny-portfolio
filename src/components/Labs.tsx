@@ -95,7 +95,7 @@ const apps: LabApp[] = [
   {
     id: 'blender-design',
     name: 'Blender Design',
-    description: 'Unified 3D & ArchViz suite containing Modern Green Villa 191, Sage & Walnut 3D Bedroom, Serow Spirit — Night Alley, and Visual Second Brain.',
+    description: 'Unified 3D & ArchViz suite containing Modern Green Villa 191, Olive Room 3D, Serow Spirit — Night Alley, and Visual Second Brain.',
     category: '3D Design & ArchViz · 2026',
     link: '#work/blender-design',
     icon: <Boxes className="size-4 text-lime-400" />,

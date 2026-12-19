@@ -17,8 +17,12 @@ export const App: React.FC = () => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '');
       if (hash.startsWith('work/')) {
-        const projectId = hash.replace('work/', '');
+        const rawId = hash.replace('work/', '');
+        const projectId = rawId === 'sage-walnut-bedroom' ? 'olive-room-3d' : rawId;
         if (projectsData[projectId]) {
+          if (rawId !== projectId) {
+            window.location.hash = `work/${projectId}`;
+          }
           setSelectedProjectId(projectId);
           return;
         }

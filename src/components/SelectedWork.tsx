@@ -85,7 +85,7 @@ const projects: Project[] = [
   {
     id: 'blender-design',
     title: 'Blender Design — Interactive 3D & ArchViz Studio',
-    description: 'A unified 3D visualization collection grouping 4 interactive WebGL worlds: Modern Green Villa (4K G+2 Estate), Sage & Walnut 3D Bedroom, Serow Spirit (Volumetric Alleyway), and Visual Second Brain.',
+    description: 'A unified 3D visualization collection grouping 4 interactive WebGL worlds: Modern Green Villa (4K G+2 Estate), Olive Room 3D (Baked GI & VR Walkthrough), Serow Spirit (Volumetric Alleyway), and Visual Second Brain.',
     tags: 'Blender Design · 4 Interactive Worlds',
     year: '2026',
     icon: <Sparkles className="size-4 text-lime-400" />,
