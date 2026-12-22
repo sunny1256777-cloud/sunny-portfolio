@@ -52,6 +52,68 @@ export interface ProjectDetail {
 }
 
 export const projectsData: Record<string, ProjectDetail> = {
+  'nightbite-hostel-store': {
+    id: 'nightbite-hostel-store',
+    title: 'NightBite — Hostel Late-Night Quick-Commerce Store',
+    subtitle: 'A custom quick-commerce platform built exclusively for college hostel students — pre-stocked late-night essentials delivered to rooms in 8 minutes with real-time stock control, 4+1 loyalty stamp coupons, automated win-back retention, UPI QR checkout, and a secured owner admin dashboard.',
+    client: 'Campus Hostel Dark-Store Initiative',
+    year: '2026',
+    discipline: 'Full-Stack · Quick-Commerce PWA',
+    tags: 'Full-Stack · Quick Commerce PWA',
+    gradient: 'bg-gradient-to-br from-[#0A3A3E] via-[#0F5257] to-[#1F1B18]',
+    poster: '/nightbite-store.png',
+    metrics: [
+      { value: '8 Mins', label: 'Hostel Room Delivery & Free Pickup' },
+      { value: '4+1 & 7d', label: 'Loyalty Stamps + Win-Back Coupons' },
+      { value: 'Zero Oversell', label: 'Atomic Live Stock Locking' },
+    ],
+    role: 'Product Designer & Full-Stack Developer',
+    scope: ['Quick-Commerce UX', 'Atomic Stock Engine', 'UPI QR Checkout', 'Loyalty & Win-Back Rules', 'Admin Console', 'PWA & Responsive UI'],
+    contributions: [
+      'Designed an original warm café-inspired design system (Velvet Teal, Spiced Terracotta, Warm Oat-Cream & Obsidian Espresso Midnight Mode) across Mobile, Tablet, and Desktop.',
+      'Built real-time public stock count badges on every product card with strict server-side atomic locking so students can never over-order beyond available packets.',
+      'Engineered a 4+1 Regular Customer Loyalty Stamp card awarding shareable certified coupons (20% OFF capped on ₹100–₹200) and an automated 7-day inactivity Win-Back engine (10% OFF capped at ₹20).',
+      'Created a zero-redirect checkout with live scannable UPI QR generation, Cash on Delivery change selector, hostel block/room instructions, and silent backend order dispatch architecture.',
+      'Shipped a PIN-protected Owner Admin dashboard for live store OPEN/CLOSED control, order progression, manual restocking, customer database tracking, and configurable pricing/delivery rules.',
+    ],
+    chapters: [
+      {
+        number: '01',
+        title: 'Solving Late-Night Hostel Cravings',
+        description: 'When college mess food falls short at night, students scramble borrowing Maggi, Lay’s, Kurkure, or cold coffee from friends. NightBite turns a pre-stocked hostel room into a reliable, campus-only mini dark-store with room delivery or 2-minute pickup.',
+      },
+      {
+        number: '02',
+        title: 'Zero-Oversell Inventory & Retention Engine',
+        description: 'Every packet is counted accurately on the storefront and locked atomically during checkout, eliminating disappointment and manual bookkeeping.',
+        points: [
+          {
+            title: 'Live Public Stock Badges',
+            desc: 'Every card clearly displays remaining packets (e.g. Stock: 5 left!) and automatically flips to OUT OF STOCK / SOLD at zero.',
+          },
+          {
+            title: '4+1 Loyalty Stamp Card',
+            desc: 'Four ₹100+ orders unlock a certified single-use coupon (NB20-XXXX) that auto-applies on the owner’s phone or can be shared with a roommate.',
+          },
+          {
+            title: 'Automated 7-Day Win-Back',
+            desc: 'Stores customer order history and automatically issues a 10% return coupon (₹100–₹200 cap, max ₹20 off) when a student goes inactive for a week.',
+          },
+        ],
+      },
+      {
+        number: '03',
+        title: 'Secured Operations & Frictionless Checkout',
+        description: 'Students simply pick snacks, pay via UPI QR or Cash on Delivery, and hit Submit Order with zero WhatsApp/Email redirection, while backend alerts and stock updates stay completely under admin control.',
+      },
+    ],
+    nextProjectId: 'youtube-extensions',
+    nextProjectTitle: 'YouTube Extensions — High-Performance Browser Tools',
+    externalLink: 'https://nightbite-hostel-store.vercel.app',
+    externalLinkLabel: 'Launch NightBite Live',
+    githubUrl: 'https://github.com/sunny1256777-cloud/nightbite-hostel-store-showcase',
+  },
+
   'namrata-textiles': {
     id: 'namrata-textiles',
     title: 'Namrata Textiles — Luxury 3D E-Commerce',

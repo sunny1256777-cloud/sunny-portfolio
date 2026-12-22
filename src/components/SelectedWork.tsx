@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, Sparkles, Database, Globe, Cpu, Boxes } from 'lucide-react';
+import { ArrowUpRight, Sparkles, Database, Globe, Cpu, Boxes, ShoppingBag } from 'lucide-react';
 import { Reveal } from './Reveal';
 
 interface Project {
@@ -17,6 +17,19 @@ interface Project {
 }
 
 const projects: Project[] = [
+  {
+    id: 'nightbite-hostel-store',
+    title: 'NightBite — Hostel Late-Night Quick-Commerce Store',
+    description: 'Built a college hostel dark-store & quick-commerce web app (PWA) for late-night snacks, Maggi, chips & drinks with live stock tracking, atomic oversell protection, 4+1 Loyalty Stamp certified coupons, 7-day Win-Back offers, UPI QR checkout, and a full owner Admin console.',
+    tags: 'Full-Stack · Quick Commerce PWA',
+    year: '2026',
+    icon: <ShoppingBag className="size-4 text-teal-400" />,
+    poster: '/nightbite-store.png',
+    gradient: 'bg-gradient-to-br from-[#0A3A3E] via-[#0F5257] to-[#1F1B18]',
+    deviceType: 'tablet',
+    link: 'https://nightbite-hostel-store.vercel.app',
+    stats: 'Live Stock · 4+1 Loyalty · Admin',
+  },
   {
     id: 'youtube-extensions',
     title: 'YouTube Extensions — High-Performance Browser Tools',
