@@ -95,13 +95,13 @@ const apps: LabApp[] = [
   {
     id: 'blender-design',
     name: 'Blender Design',
-    description: 'Unified 3D & ArchViz suite containing Fern Room 3D, HANAMI (Harunagi-chō), Modern Green Villa 191, Howrah Bridge 3D, Olive Room 3D, Serow Spirit — Night Alley, and Visual Second Brain.',
+    description: 'Unified 3D & ArchViz suite containing Tidepost (Aonagi, Japan), Fern Room 3D, HANAMI (Harunagi-chō), Modern Green Villa 191, Howrah Bridge 3D, Olive Room 3D, Serow Spirit — Night Alley, and Visual Second Brain.',
     category: '3D Design & ArchViz · 2026',
     link: '#work/blender-design',
     icon: <Boxes className="size-4 text-lime-400" />,
     color: 'from-[#445838]/45 to-[#0d1210]/70',
     image: '/modern-green-villa.png',
-    tag: '7 Interactive 3D Worlds',
+    tag: '8 Interactive 3D Worlds',
   },
 ];
 

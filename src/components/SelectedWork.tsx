@@ -98,15 +98,15 @@ const projects: Project[] = [
   {
     id: 'blender-design',
     title: 'Blender Design — Interactive 3D & ArchViz Studio',
-    description: 'A unified 3D visualization collection grouping 7 interactive WebGL worlds: Fern Room 3D (Botanical GI & VR), HANAMI (Harunagi-chō playable Japanese town), Modern Green Villa (4K G+2 Estate), Howrah Bridge (Hooghly River 3D Tour), Olive Room 3D (Baked GI & VR), Serow Spirit, and Visual Second Brain.',
-    tags: 'Blender Design · 7 Interactive Worlds',
+    description: 'A unified 3D visualization collection grouping 8 interactive WebGL worlds: Tidepost (Aonagi, Japan cozy 3D coastal life game), Fern Room 3D (Botanical GI & VR), HANAMI (Harunagi-chō playable Japanese town), Modern Green Villa (4K G+2 Estate), Howrah Bridge (Hooghly River 3D Tour), Olive Room 3D (Baked GI & VR), Serow Spirit, and Visual Second Brain.',
+    tags: 'Blender Design · 8 Interactive Worlds',
     year: '2026',
     icon: <Sparkles className="size-4 text-lime-400" />,
     poster: '/modern-green-villa.png',
     gradient: 'bg-gradient-to-br from-[#2d3b2d] via-[#1b221e] to-[#0a0d12]',
     deviceType: 'tablet',
     link: '#work/blender-design',
-    stats: '7 Worlds · 4K ArchViz & Spatial 3D',
+    stats: '8 Worlds · 4K ArchViz & Spatial 3D',
   },
 ];
 
